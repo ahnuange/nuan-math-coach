@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>数学符号板</title>
+<style>
+  :root{
+    --paper:#F5F0E8; --paper2:#FAF8F4; --ink:#2C2419;
+    --clay:#8B6B4A; --amber:#D4A76A; --green:#5B8C6B;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;padding:0 0 60px;
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  }
+  .tabs{
+    position:sticky;top:0;z-index:10;
+    display:flex;gap:6px;padding:10px 14px;
+    background:var(--paper);
+    border-bottom:1px solid rgba(139,107,74,.18);
+  }
+  .tab{
+    flex:1;padding:11px 0;border-radius:11px;
+    border:1.5px solid rgba(139,107,74,.3);
+    background:var(--paper2); color:var(--clay);
+    font-size:15px;font-family:inherit;cursor:pointer;
+    transition:background .14s,color .14s,border-color .14s;
+  }
+  .tab.on{
+    background:var(--clay); color:var(--paper2);
+    border-color:var(--clay); font-weight:600;
+  }
+  .wrap{padding:14px 14px 0;}
+  .hint{font-size:14px;color:var(--clay);margin:0 0 4px;line-height:1.6;}
+  h2{
+    font-size:14px;font-weight:600;color:var(--clay);
+    margin:20px 0 9px;letter-spacing:.5px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h2::after{content:"";flex:1;height:1px;background:rgba(139,107,74,.2);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px;}
+  button.sym{
+    background:var(--paper2);
+    border:1.5px solid rgba(139,107,74,.32);
+    border-radius:12px;padding:11px 3px 8px;
+    color:var(--ink);font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;cursor:pointer;min-height:68px;
+    transition:transform .08s,background .12s;
+  }
+  button.sym .s{font-size:25px;line-height:1.12;font-family:"Times New Roman",Georgia,serif;}
+  button.sym .n{font-size:10.5px;color:var(--clay);letter-spacing:.2px;text-align:center;line-height:1.2;}
+  button.sym:active{transform:scale(.94);background:#f0e7d9;}
+  button.sym.done{background:var(--amber);border-color:var(--clay);}
+  button.sym.done .n{color:#4a3823;}
+  .tpl{display:flex;flex-direction:column;gap:8px;}
+  button.t{
+    background:var(--paper2);
+    border:1.5px solid rgba(139,107,74,.32);
+    border-radius:12px;padding:12px 14px;text-align:left;
+    font-size:18px;color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:"Times New Roman",Georgia,"PingFang SC",serif;
+    transition:transform .08s,background .12s;
+  }
+  button.t .tip{font-size:11px;color:var(--clay);font-family:-apple-system,"PingFang SC",sans-serif;white-space:nowrap;}
+  button.t:active{transform:scale(.985);background:#f0e7d9;}
+  button.t.done{background:var(--amber);border-color:var(--clay);}
+  #toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(18px);
+    background:var(--ink);color:var(--paper);
+    padding:11px 22px;border-radius:24px;font-size:15px;
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+    max-width:88vw;text-align:center;
+  }
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+  .empty{font-size:13.5px;color:rgba(139,107,74,.55);padding:8px 2px;}
+</style>
+</head>
+<body>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="wrap">
+  <p class="hint">点一下，符号就复制了，回去粘进聊天框。</p>
+
+  <h2>刚用过</h2>
+  <div class="grid" id="recentGrid"><div class="empty" id="recentEmpty">点过的符号会留在这儿。</div></div>
+
+  <div id="body"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ========= 数据：按学段组织，每个学段内部按用得多少从前往后排 ========= */
+
+const DATA = {
+  "小学": [
+    ["运算", [
+      ["+","加"],["−","减"],["×","乘"],["÷","除"],["=","等于"],
+      [">","大于"],["<","小于"],["≈","约等于"],["≠","不等于"],["%","百分号"],
+      ["（","左括号"],["）","右括号"],["·","小数点"],["：","比"]
+    ]],
+    ["分数", [
+      ["½","二分之一"],["⅓","三分之一"],["¼","四分之一"],["¾","四分之三"],
+      ["⅔","三分之二"],["⅕","五分之一"],["⅛","八分之一"],["1/2","斜杠写法"]
+    ]],
+    ["图形", [
+      ["△","三角形"],["□","正方形"],["▭","长方形"],["○","圆"],
+      ["∠","角"],["°","度"],["⊥","垂直"],["∥","平行"]
+    ]],
+    ["单位", [
+      ["cm","厘米"],["m","米"],["km","千米"],["g","克"],["kg","千克"],
+      ["mL","毫升"],["L","升"],["cm²","平方厘米"],["m²","平方米"],["元","元"]
+    ]],
+    ["常用句式", [
+      ["面积=","求面积"],["周长=","求周长"],["答：","作答"]
+    ]]
+  ],
+
+  "初中": [
+    ["运算与代数", [
+      ["²","平方"],["³","立方"],["ⁿ","n次方"],["√","根号"],["±","正负"],
+      ["≤","小于等于"],["≥","大于等于"],["≠","不等于"],["| |","绝对值"],["·","乘点"],
+      ["（","左括号"],["）","右括号"],["−","负号"],["/","分数线"]
+    ]],
+    ["字母", [
+      ["α","阿尔法"],["β","贝塔"],["θ","西塔"],["π","派"],["m","常用参数"],["n","常用参数"]
+    ]],
+    ["几何", [
+      ["△","三角形"],["∠","角"],["⊥","垂直"],["∥","平行"],["∽","相似"],
+      ["≌","全等"],["⊙","圆"],["⌒","弧"],["°","度"],["′","分"],["″","秒"]
+    ]],
+    ["推理", [
+      ["∵","因为"],["∴","所以"],["⇒","推出"],["⇔","等价"]
+    ]],
+    ["常用句式", [
+      ["y = kx + b","一次函数"],["y = ax² + bx + c","二次函数"],["(x, y)","坐标"],
+      ["sin","正弦"],["cos","余弦"],["tan","正切"],["f(x)","函数"]
+    ]]
+  ],
+
+  "高中": [
+    ["集合与区间", [
+      ["∈","属于"],["∉","不属于"],["⊆","包含于"],["⊂","真包含于"],["∪","并集"],
+      ["∩","交集"],["∅","空集"],["[ ]","闭区间"],["( )","开区间"],["∞","无穷"]
+    ]],
+    ["逻辑", [
+      ["∀","任意"],["∃","存在"],["¬","非"],["∧","且"],["∨","或"],
+      ["⇒","推出"],["⇔","等价"],["∴","所以"],["∵","因为"]
+    ]],
+    ["函数与三角", [
+      ["sin","正弦"],["cos","余弦"],["tan","正切"],["π","派"],["°","度"],
+      ["log","常用对数"],["ln","自然对数"],["e","自然常数"],["f(x)","函数"],["−1","上标负一"]
+    ]],
+    ["数列与组合", [
+      ["aₙ","第n项"],["Sₙ","前n项和"],["Σ","求和"],["Π","连乘"],["∞","无穷"],
+      ["!","阶乘"],["C","组合数"],["A","排列数"]
+    ]],
+    ["向量与复数", [
+      ["→","向量箭头"],["i","虚数单位"],["| |","模"],["·","数量积"]
+    ]],
+    ["不等式与常用", [
+      ["≤","小于等于"],["≥","大于等于"],["≠","不等于"],["≈","约等于"],["√","根号"],
+      ["²","平方"],["³","立方"],["ⁿ","n次方"],["α","阿尔法"],["β","贝塔"],["θ","西塔"]
+    ]],
+    ["常用句式", [
+      ["P(A)","概率"],["E(x)","期望"],["(x−a)² + (y−b)² = r²","圆的方程"],
+      ["aₙ = a₁ + (n−1)d","等差数列"],["aₙ = a₁qⁿ⁻¹","等比数列"]
+    ]]
+  ],
+
+  "大学": [
+    ["微积分", [
+      ["∫","积分"],["∬","二重积分"],["∮","环路积分"],["∂","偏导"],["∇","梯度"],
+      ["lim","极限"],["→∞","趋于无穷"],["d","微分d"],["dx","dx"],["′","一阶导"],["″","二阶导"],["Δ","增量"]
+    ]],
+    ["线性代数", [
+      ["[ ]","矩阵括号"],["ᵀ","转置"],["⁻¹","逆"],["|A|","行列式"],["λ","兰姆达"],
+      ["×","叉乘"],["⊕","直和"],["⊗","张量积"],["rank","秩"],["det","行列式算子"]
+    ]],
+    ["集合与数系", [
+      ["ℝ","实数集"],["ℕ","自然数集"],["ℤ","整数集"],["ℚ","有理数集"],["ℂ","复数集"],
+      ["∅","空集"],["⊆","子集"],["⊊","真子集"],["∪","并"],["∩","交"],["→","映射"]
+    ]],
+    ["概率统计", [
+      ["E","期望"],["D","方差"],["σ","标准差"],["μ","均值"],["~","服从分布"],
+      ["Φ","标准正态"],["χ²","卡方"],["Σ","求和"],["≈","约等于"],["∞","无穷"]
+    ]],
+    ["希腊字母", [
+      ["α","小α"],["β","小β"],["γ","小γ"],["δ","小δ"],["ε","小ε"],["ζ","小ζ"],
+      ["η","小η"],["θ","小θ"],["κ","小κ"],["λ","小λ"],["μ","小μ"],["ν","小ν"],
+      ["ξ","小ξ"],["π","小π"],["ρ","小ρ"],["σ","小σ"],["τ","小τ"],["φ","小φ"],
+      ["χ","小χ"],["ψ","小ψ"],["ω","小ω"],["Γ","大Γ"],["Δ","大Δ"],["Θ","大Θ"],
+      ["Λ","大Λ"],["Ξ","大Ξ"],["Π","大Π"],["Σ","大Σ"],["Φ","大Φ"],["Ψ","大Ψ"],["Ω","大Ω"]
+    ]],
+    ["逻辑与关系", [
+      ["∀","任意"],["∃","存在"],["¬","非"],["∧","且"],["∨","或"],["⇒","蕴含"],
+      ["⇔","当且仅当"],["∴","所以"],["∵","因为"],["≡","恒等"],["∝","正比"],["≪","远小于"],["≫","远大于"]
+    ]],
+    ["上下标", [
+      ["²","平方"],["³","立方"],["ⁿ","上标n"],["₀","下标0"],["₁","下标1"],
+      ["ᵢ","下标i"],["ₙ","下标n"],["ᵏ","上标k"]
+    ]],
+    ["常用句式", [
+      ["lim(x→0)","x趋于0"],["f′(x)","一阶导"],["Aᵀ","转置"],["O(n)","大O记号"],
+      ["P(A|B)","条件概率"],["x ∈ ℝ","x属于实数"]
+    ]]
+  ]
+};
+
+/* ========= 状态 ========= */
+
+const LS_RECENT = "math_sym_recent_v2";
+const LS_STAGE  = "math_sym_stage_v2";
+
+let stage = "初中";
+try {
+  const fromHash = decodeURIComponent((location.hash || "").replace("#",""));
+  if (DATA[fromHash]) stage = fromHash;
+  else {
+    const saved = localStorage.getItem(LS_STAGE);
+    if (DATA[saved]) stage = saved;
+  }
+} catch(e){}
+
+let recent = [];
+try { recent = JSON.parse(localStorage.getItem(LS_RECENT) || "[]"); } catch(e){ recent = []; }
+
+/* ========= 复制 ========= */
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove("on"), 1100);
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly","");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyText(text, btn, label){
+  const done = ()=>{
+    if(btn){ btn.classList.add("done"); setTimeout(()=>btn.classList.remove("done"), 420); }
+    toast("已复制 " + (label || text));
+    remember(text, label);
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(()=>{
+      fallbackCopy(text) ? done() : toast("没复制上，长按手动选一下吧");
+    });
+  } else {
+    fallbackCopy(text) ? done() : toast("没复制上，长按手动选一下吧");
+  }
+}
+
+function remember(text, label){
+  recent = recent.filter(r => r[0] !== text);
+  recent.unshift([text, label || ""]);
+  if(recent.length > 18) recent = recent.slice(0,18);
+  try { localStorage.setItem(LS_RECENT, JSON.stringify(recent)); } catch(e){}
+  renderRecent();
+}
+
+/* ========= 渲染 ========= */
+
+function symBtn(item){
+  const [sym, name] = item;
+  const b = document.createElement("button");
+  b.className = "sym";
+  const s = document.createElement("span"); s.className = "s"; s.textContent = sym;
+  const n = document.createElement("span"); n.className = "n"; n.textContent = name;
+  b.appendChild(s); b.appendChild(n);
+  b.addEventListener("click", ()=>copyText(sym, b, name));
+  return b;
+}
+
+function renderRecent(){
+  const box = document.getElementById("recentGrid");
+  const empty = document.getElementById("recentEmpty");
+  box.querySelectorAll("button").forEach(b=>b.remove());
+  if(recent.length === 0){ empty.style.display = ""; return; }
+  empty.style.display = "none";
+  recent.forEach(it => box.appendChild(symBtn(it)));
+}
+
+function renderStage(){
+  document.querySelectorAll(".tab").forEach(t=>{
+    t.classList.toggle("on", t.dataset.stage === stage);
+  });
+
+  const body = document.getElementById("body");
+  body.innerHTML = "";
+
+  DATA[stage].forEach(([title, items])=>{
+    const h = document.createElement("h2");
+    h.textContent = title;
+    body.appendChild(h);
+
+    const isTpl = title.indexOf("句式") >= 0;
+    if(isTpl){
+      const wrap = document.createElement("div");
+      wrap.className = "tpl";
+      items.forEach(([text, tip])=>{
+        const b = document.createElement("button");
+        b.className = "t";
+        const a = document.createElement("span"); a.textContent = text;
+        const c = document.createElement("span"); c.className = "tip"; c.textContent = tip;
+        b.appendChild(a); b.appendChild(c);
+        b.addEventListener("click", ()=>copyText(text, b, tip));
+        wrap.appendChild(b);
+      });
+      body.appendChild(wrap);
+    } else {
+      const g = document.createElement("div");
+      g.className = "grid";
+      items.forEach(it => g.appendChild(symBtn(it)));
+      body.appendChild(g);
+    }
+  });
+
+  try { localStorage.setItem(LS_STAGE, stage); } catch(e){}
+  history.replaceState(null, "", "#" + encodeURIComponent(stage));
+}
+
+(function init(){
+  const tabs = document.getElementById("tabs");
+  Object.keys(DATA).forEach(name=>{
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.dataset.stage = name;
+    b.textContent = name;
+    b.addEventListener("click", ()=>{ stage = name; renderStage(); window.scrollTo({top:0,behavior:"smooth"}); });
+    tabs.appendChild(b);
+  });
+  renderStage();
+  renderRecent();
+})();
+</script>
+</body>
+</html>

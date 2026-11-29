@@ -101,6 +101,7 @@ bash nuan-math-coach/scripts/check-update.sh --ignore-cache
 | `references/示例与反面示范.md` | 三个真实场景正面示范与三个断链反面示范 |
 | `references/记录格式.md` | 内部日志（含入口凭据与七条自检）与待回访清单的模板 |
 | `references/变更记录.md` | 完整版本沿革（`1.7.0` 至 `0.6.0` 共 28 版），运行时不读，作原创与迭代证据链 |
+| `assets/数学符号板.html` | 数学符号输入板：小学／初中／高中／大学四个签，每个符号下面标着读法，点一下进剪贴板，最近用过的留在最上面；离线单文件，无外部依赖 |
 | `scripts/check-update.sh` | 收尾时的版本检查脚本（24 小时一次，全程静默失败，只在大人有需要时输出一行） |
 | `scripts/update-skill.sh` | 成人回复了 1、同意更新后跑的换版脚本（先备份再写，失败自动回滚） |
 | `LICENSE` | CC BY-NC 4.0 法律文本全文 |
