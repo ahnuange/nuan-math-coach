@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuan Math Coach — a math coach that won't give your kid the answer</title>
+<meta name="description" content="A free skill for AI agents that helps a child work through a math problem without handing over the answer. Built by a math graduate and father of two. Chinese and English students, grades 3 to 12.">
+<meta property="og:title" content="Nuan Math Coach">
+<meta property="og:description" content="It asks one question at a time. It hands back the hardest step to the child. It never gives the answer.">
+<meta property="og:type" content="website">
+<meta name="google-site-verification" content="REPLACE_WITH_YOUR_GSC_TOKEN" />
+<style>
+  :root{
+    --paper:#FAF8F4;
+    --paper2:#F5F0E8;
+    --clay:#8B6B4A;
+    --amber:#D4A76A;
+    --gold:#C8963E;
+    --bamboo:#5B8C6B;
+    --ink:#2C2419;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+  h1{
+    font-size:clamp(28px,5vw,42px);
+    line-height:1.25;
+    color:var(--clay);
+    margin:0 0 20px;
+    letter-spacing:-.01em;
+  }
+  .lead{font-size:19px;color:var(--ink);margin:0 0 8px}
+  .meta{font-size:15px;color:var(--clay);opacity:.85;margin:0 0 48px}
+  h2{
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--gold);
+    margin:48px 0 12px;
+    font-weight:600;
+  }
+  p{margin:0 0 16px}
+  ul{margin:0 0 16px;padding-left:22px}
+  li{margin-bottom:8px}
+  hr{border:0;border-top:1px solid rgba(139,107,74,.25);margin:48px 0}
+  .no li{color:var(--ink)}
+  .no li::marker{color:var(--clay)}
+  a{color:var(--bamboo);text-decoration:none;border-bottom:1px solid rgba(91,140,107,.4)}
+  a:hover{border-bottom-color:var(--bamboo)}
+  .quote{
+    border-left:3px solid var(--amber);
+    padding:4px 0 4px 18px;
+    color:var(--clay);
+    font-size:18px;
+    margin:24px 0;
+  }
+  footer{
+    margin-top:64px;
+    padding-top:24px;
+    border-top:1px solid rgba(139,107,74,.25);
+    font-size:14px;
+    color:var(--clay);
+  }
+  code{
+    background:var(--paper2);
+    border:1px solid rgba(139,107,74,.2);
+    border-radius:4px;
+    padding:1px 6px;
+    font-size:15px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>A math coach that won't give your kid the answer.</h1>
+  <p class="lead">It asks one question at a time. It hands the hardest step back to the child. Then it waits.</p>
+  <p class="meta">A free skill for AI agents · grades 3–12 · built by a math graduate and father of two</p>
+
+  <p>I built this after watching an AI answer my son's homework in three seconds. The answer was right. He learned nothing. So I wrote a coach that refuses to do that — one that behaves the way a good tutor behaves when a kid says "I don't get this."</p>
+
+  <h2>What it won't do</h2>
+  <ul class="no">
+    <li>It won't give the answer, even when asked twice.</li>
+    <li>It won't lecture. No ten-step explanation dumped on a child who is already lost.</li>
+    <li>It won't do the thinking for them and call it help.</li>
+  </ul>
+
+  <h2>What it does instead</h2>
+  <ul>
+    <li>Finds the exact step where the child fell off, instead of starting over from the top.</li>
+    <li>Asks one question. Waits for the reply. Changes approach depending on what comes back.</li>
+    <li>When a child is truly stuck, it draws a picture, suggests a physical object to move around, or shows a small piece of the work — never the whole thing.</li>
+    <li>Counts a problem as learned only when the child can also say when the trick <em>doesn't</em> work.</li>
+  </ul>
+
+  <div class="quote">"This explanation makes me get it now — but you wasted it."<br><span style="font-size:15px;opacity:.8">— a 9th grader, mid-session, when the coach explained too much too early</span></div>
+
+  <p>That sentence is why the skill has rules about staying quiet. A hint that arrives too early takes away the only part worth having: the moment the child gets there themselves.</p>
+
+  <h2>Who it's for</h2>
+  <p>Parents who sit next to a child at the kitchen table and don't want to be the answer key. Works from grade 3 upward, through middle school and high school. It speaks directly to the child, not to the parent.</p>
+
+  <h2>Grade 2 and below works differently</h2>
+  <p>Below grade 3 the coach does not talk to the child at all. At that age number relationships have to be held in the hands — fingers, coins, blocks — and question-and-answer on a screen doesn't do that job.</p>
+  <p>So it changes who it speaks to. It asks the parent one question, then builds an activity from whatever is already in the house: blocks or sunflower seeds or stair steps for counting, coins and shared fruit and place settings for addition, rows and columns for multiplication, sliced snacks for division. What to pick up, how to lay it out, and what the child does with their own hands.</p>
+  <p>Three rules hold in this mode. The objects must pass through the child's hands — if the parent arranges or counts for them, it doesn't count. No written equations, no mnemonics, no confirming the total. And if the child miscounts, the coach doesn't correct it; at this age feeling the relationship comes before getting the number.</p>
+
+  <h2>How to install</h2>
+  <p>Download the folder and drop it into the skills directory of any agent that supports skills. Then invoke <code>/nuan-math-coach</code>.</p>
+  <p>Repository: <a href="https://github.com/ahnuange/nuan-math-coach">github.com/ahnuange/nuan-math-coach</a></p>
+
+  <hr>
+
+  <h2>License</h2>
+  <p>Free for personal study, family use, and non-commercial sharing under CC BY-NC 4.0. Keep the attribution. Commercial use — paid courses, client delivery, commercial software — requires written permission from the author.</p>
+
+  <footer>
+    中文介绍：<a href="https://github.com/ahnuange/nuan-math-coach/blob/main/README.md">README.md</a> · English introduction: <a href="https://github.com/ahnuange/nuan-math-coach/blob/main/README.en.md">README.en.md</a><br>
+    Written by 阿暖哥 · a former civil servant of 21 years who left at 45 to build things with his kids and AI.<br>
+    The skill itself is in Chinese. This page is the English introduction.
+  </footer>
+
+</div>
+</body>
+</html>
