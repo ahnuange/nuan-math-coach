@@ -1,9 +1,10 @@
 {
-  "version": "1.8.2",
-  "notice": "符号念错三档处理，新增数学符号板，单轮 40 分钟时间闸",
+  "version": "1.8.3",
+  "notice": "基础弱的孩子也能跟上：禁碎填空、卡住先退底座、纯文字必画字符图、关键口误先确认、收尾由孩子自己串一遍",
   "files": {
-    "SKILL.md": "6695cf171939bfc1a7290070d497b3c5",
-    "README.md": "29b3ab46b99bff77aeb66295e5d314f4",
+    "SKILL.md": "b6b8571cacce465d96608cc839f67dba",
+    "README.md": "dab476056aeb27179577c89971ef4427",
+    "README.en.md": "e44deffea114895b43237cb0fb686154",
     "LICENSE": "f5a53c7ab38ba3772e879f1407d3d412",
     "assets/数学符号板.html": "bf164c2ca2e84f910e6526e15e47896c",
     "references/scenarios.md": "a995ba7cd0f915782e85ebf18bebd04d",
@@ -12,7 +13,7 @@
     "references/互动页面.md": "59dc143359f2c380d9cbf589cbe20ed0",
     "references/低龄游戏库.md": "8ca480b956e13355a65bbb38d67f79ea",
     "references/变更记录-1.8以前.md": "4da814fb4f61403d0df282d1b7f6e6eb",
-    "references/变更记录.md": "c4a255924007ef2febd7261c909efd98",
+    "references/变更记录.md": "b8481661852a53f2478bbad37a106d09",
     "references/家长须知.md": "759ec3ef1f5853fd6a81c79c3c4ca725",
     "references/更新与版本.md": "39143f01a517bcc35846b88a93f246bf",
     "references/画图与基准.md": "9955b7442d7908c94a1d87beceb6a3f8",
