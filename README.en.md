@@ -97,7 +97,7 @@ On machines without bash (Windows, for instance) both scripts are inert. That af
 | `references/sources.md` | Where each rule comes from, and the boundaries on citing it |
 | `references/walkthrough.md` | A full worked example, start to finish |
 | `references/互动页面.md` | The draggable page: layout, triggers, five core page types, seven hard rules |
-| `references/画图与基准.md` | Three text-only ways to draw structure, plus diagram-by-diagram checks |
+| `references/画图与基准.md` | Six text-only ways to draw structure, plus diagram-by-diagram checks |
 | `references/更新与版本.md` | Update notice behavior and manual update steps |
 | `references/示例与反面示范.md` | Three good sessions and three broken ones |
 | `references/记录格式.md` | Templates for the internal log and follow-up list |
