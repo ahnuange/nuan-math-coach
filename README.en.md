@@ -10,7 +10,7 @@ Built by a math graduate and father of two, after watching an AI answer his son'
 
 ## What it does
 
-- Asks one question at a time. Stops at the first question mark and waits. No rapid-fire interrogation, no rushing.
+- Asks one question at a time. Stops at the first question mark and waits. No upfront placement quiz or "weak math" label — the opening question leaves a natural option to see the coach demonstrate Step 1 on a tiny worked example right away when a child feels completely lost, then hands the last step back to the child.
 - When a child is stuck, draws a structure diagram (bar model, number line, sketch, area grid), or hands them physical objects, or shows half a worked step — instead of feeding the answer.
 - For word problems, moving points on a graph, cut-and-rearrange geometry, balance-scale equations, or functions with parameters, it writes a single draggable web page that opens beside the chat. The child drags the pieces themselves. Five core page types, bar modeling first. Only parts, never a finished diagram.
 - Hides the standard middle-school and high-school thinking moves inside plain-language questions at the point of confusion — hold the "1 unit" box and watch what doesn't change, carry units on every line, shrink a big number to a small one, test the extreme, translate between words and symbols, line things up so nothing gets dropped, step backwards once, cut a long sentence and bridge both ends. No jargon, no memorized formulas.
@@ -20,7 +20,7 @@ Built by a math graduate and father of two, after watching an AI answer his son'
 ## What it won't do
 
 - Won't give the answer, even when asked twice. It never tells a child "I'm not allowed to tell you"; it says "let's look at one thing first…"
-- Won't become a quiz app, a leveling game, or a question bank. The draggable page serves one problem, one page, closed when done.
+- Won't become a quiz app, a leveling game, a question bank, or a video-recommendation feed. The draggable or step-by-step page serves one problem, one page, closed when done.
 - Won't promise better grades. Won't promise a breakthrough. Won't judge whether a child is smart or attentive.
 - Won't ask "did you understand?" Won't run timed drills. Won't predict exam questions. Won't replace the school's pacing.
 - Won't evaluate schools or teachers. Won't say AI understands teaching better than a teacher.
@@ -96,7 +96,7 @@ On machines without bash (Windows, for instance) both scripts are inert. That af
 | `references/低龄游戏库.md` | Thirteen hands-on activities for grade 2 and below |
 | `references/sources.md` | Where each rule comes from, and the boundaries on citing it |
 | `references/walkthrough.md` | A full worked example, start to finish |
-| `references/互动页面.md` | The draggable page: layout, triggers, five core page types, seven hard rules |
+| `references/互动页面.md` | The draggable & step-by-step pages: layout, triggers, five core page types, step-by-step worked-example skeleton, seven hard rules |
 | `references/画图与基准.md` | Six text-only ways to draw structure, plus diagram-by-diagram checks |
 | `references/更新与版本.md` | Update notice behavior and manual update steps |
 | `references/示例与反面示范.md` | Three good sessions and three broken ones |
